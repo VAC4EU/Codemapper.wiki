@@ -24,10 +24,12 @@ When endpoints respond with JSON data, the shape of the data is described using 
 
 Authentication of the protected endpoints is done using a cookie. The cookie is provided in the response header of the login-endpoint and must be send in the header of all requests to protected endpoints. (There is [an issue to improve on that](https://github.com/VAC4EU/Codemapper/issues/11).)
 
+```
 POST <BASE_URL>/rest/authentification/login
 Content-Type: application/x-www-form-urlencoded
 > username<USERNAME>&password=<PASSWORD>
 Set-Cookie: <COOKIE>
+```
 
 ## 2. Get your projects
 
