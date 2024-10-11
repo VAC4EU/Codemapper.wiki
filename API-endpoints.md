@@ -13,9 +13,10 @@ The documentation of the HTTP endpoints uses the following format:
 ```
 > METHOD URL
 > REQUEST_HEADERS
-> REQUEST_BODY
+REQUEST_BODY
+
 < RESPONSE_HEADERS
-< RESPONSE_BODY
+RESPONSE_BODY
 ```
 
 When endpoints respond with JSON data, the shape of the data is described using the pattern `<JSON: Type>` and a TypeScript definition of that type.
@@ -27,10 +28,11 @@ Authentication of the protected endpoints is done using a cookie. The cookie is 
 ```
 > POST <BASE_URL>/rest/authentification/login
 > Content-Type: application/x-www-form-urlencoded
-> username<USERNAME>&password=<PASSWORD>
+username<USERNAME>&password=<PASSWORD>
+
 < Set-Cookie: <COOKIE>
 < Content-Type: application/json
-< <JSON: LoginResult>
+<JSON: LoginResult>
 ```
 
 ```typescript
@@ -44,8 +46,9 @@ Get the list of all projects that you can access, and your role. You can export 
 ```
 > GET <BASE_URL>/rest/persistency/user/project-permissions
 > Cookie: <COOKIE>
+
 < Content-Type: application/json
-< <JSON: ProjectsRoles>
+<JSON: ProjectsRoles>
 ```
 
 ```typescript
@@ -64,8 +67,9 @@ Get information about all mappings in a project. The mapping shortkeys are used 
 ```
 > GET <BASE_URL>/rest/persistency/projects/<PROJECT_NAME>/mappings
 > Cookie: <COOKIE>
+
 < Content-Type: application/json
-< <JSON: MappingInfo[]>
+<JSON: MappingInfo[]>
 ```
 
 ```typescript
@@ -83,8 +87,9 @@ Get information about all revisions of a mapping, to find the latest one.
 ```
 > GET <BASE_URL>/rest/persistency/mapping/<MAPPING_SHORTKEY>/revisions
 > Cookie: <COOKIE>
+
 < Content-Type: application/json
-< <JSON: Revision[]>
+<JSON: Revision[]>
 ```
 
 ```typescript
@@ -101,9 +106,10 @@ interface Revision {
 ```
 > GET <BASE_URL>/rest/rest/code-mapper/code-lists-csv?project=<PROJECT_NAME>&includeDescendants=true&compatibilityFormat=true&mappings=<MAPPING>&...
 > Cookie: <COOKIE>
+
 < Content-Type: text/csv
-< event_definition,coding_system,code,code_name,concept,concept_name,tags,origin,system,event_abbreviation,type
-< ...
+event_definition,coding_system,code,code_name,concept,concept_name,tags,origin,system,event_abbreviation,type
+...
 ```
 
 The query parameter `mappings` can be added several times to include the code lists of several mappings. Each `<MAPPING>` is either a mapping shortkey (e.g. `abcdfg`), or a mapping short key and the version separated by `@` (e.g. `abcdfg@3`).
