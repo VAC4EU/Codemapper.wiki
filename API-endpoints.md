@@ -112,4 +112,4 @@ event_definition,coding_system,code,code_name,concept,concept_name,tags,origin,s
 ...
 ```
 
-The query parameter `mappings` can be added several times to include the code lists of several mappings. Each `<MAPPING>` is either a mapping shortkey (e.g. `abcdfg`), or a mapping short key and the version separated by `@` (e.g. `abcdfg@3`).
+The query parameter `mappings` can be added several times to include the code lists of several mappings in the CSV. Each `<MAPPING>` is either a mapping shortkey (e.g. `abcdfg`), or a mapping short key and the version separated by `@` (e.g. `abcdfg@3`). If the version is not specified it defaults to the latest version.
